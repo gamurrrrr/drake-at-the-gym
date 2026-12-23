@@ -19,6 +19,27 @@ const PLATES = {
   "ICEMAN": ["ICE", "#bfe3f5", "#15181d", 6]
 };
 
+// The picture file for each album, in the covers folder.
+const COVERS = {
+  "So Far Gone": "so-far-gone",
+  "Thank Me Later": "thank-me-later",
+  "Take Care": "take-care",
+  "Nothing Was The Same": "nothing-was-the-same",
+  "If You're Reading This It's Too Late": "if-youre-reading-this",
+  "What A Time To Be Alive": "what-a-time",
+  "Views": "views",
+  "More Life": "more-life",
+  "Scorpion": "scorpion",
+  "Care Package": "care-package",
+  "Dark Lane Demo Tapes": "dark-lane",
+  "Certified Lover Boy": "clb",
+  "Honestly, Nevermind": "honestly",
+  "Her Loss": "her-loss",
+  "For All The Dogs": "fatd",
+  "$ome $exy $ongs 4 U": "sss4u",
+  "ICEMAN": "iceman"
+};
+
 const $ = (id) => document.getElementById(id);
 function make(tag, className, ...children) {
   const element = document.createElement(tag);
@@ -27,7 +48,7 @@ function make(tag, className, ...children) {
   return element;
 }
 
-// Draws a weight plate as a picture made of shapes (SVG), so no album artwork is needed.
+// Draws a weight plate as a picture made of shapes (SVG), which rolls out from behind the winning cover.
 function plate(album) {
   const [name, color, text, cuts] = PLATES[album], NS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(NS, "svg");
@@ -54,7 +75,15 @@ function plate(album) {
   return svg;
 }
 
-const songRow = (item, right) => make("li", "", plate(item.album), make("div", "", make("div", "song", item.song), make("div", "from", item.album)), ...(right === undefined ? [] : [make("div", "score num", String(right))]));
+// Makes the album cover picture.
+function cover(album) {
+  const image = make("img");
+  image.src = `covers/${COVERS[album]}.jpg`;
+  image.alt = album + " album cover";
+  return image;
+}
+
+const songRow = (item, right) => make("li", "", cover(item.album), make("div", "", make("div", "song", item.song), make("div", "from", item.album)), ...(right === undefined ? [] : [make("div", "score num", String(right))]));
 
 function show(zone) {
   const z = ZONES[zone], score = (a) => a[z.column].toFixed(1);
@@ -62,15 +91,15 @@ function show(zone) {
   document.documentElement.style.setProperty("--zone", z.color);
   document.querySelectorAll("[data-zone]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.zone === zone)));
 
-  $("plate").replaceChildren(plate(ranked[0].album));
-  const next = (a, place) => make("div", "", plate(a.album), make("p", "", `${place} ${a.album}, ${score(a)}`));
+  $("plate").replaceChildren(plate(ranked[0].album), cover(ranked[0].album));
+  const next = (a, place) => make("div", "", cover(a.album), make("p", "", `${place} ${a.album}, ${score(a)}`));
   $("winner").replaceChildren(
     make("p", "label", z.label), make("p", "album-name", ranked[0].album),
     make("p", "", `It averages ${score(ranked[0])} out of 100 across ${ranked[0].songs} songs. Released in ${ranked[0].year}.`),
     make("div", "next", next(ranked[1], "2nd:"), next(ranked[2], "3rd:")));
 
   $("albums").replaceChildren(...ranked.map((a) => {
-    const row = make("div", "album", plate(a.album), make("div", "", make("div", "name", a.album), make("div", "track", make("div", "bar"), make("div", "num", score(a)))));
+    const row = make("div", "album", cover(a.album), make("div", "", make("div", "name", a.album), make("div", "track", make("div", "bar"), make("div", "num", score(a)))));
     row.style.setProperty("--score", a[z.column]);
     return row;
   }));
@@ -90,7 +119,7 @@ $("tape").append(...Object.entries(ZONES).map(([zone, z]) => {
 $("hits").append(...RESULTS.hits.map((h) => {
   const fits = h.score >= 60, pill = make("span", fits ? "pill" : "pill none", fits ? `${h.best_part} ${h.score}` : "No strong match");
   if (fits) pill.style.setProperty("--part", ZONES[h.best_part].color);
-  return make("div", fits ? "" : "faded", plate(h.album), make("div", "song", h.song), make("div", "from", h.album), make("div", "", pill));
+  return make("div", fits ? "" : "faded", cover(h.album), make("div", "song", h.song), make("div", "from", h.album), make("div", "", pill));
 }));
 
 // The address remembers your choice, so you can link straight to one part, such as #cardio.

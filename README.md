@@ -24,9 +24,10 @@ Which Drake albums and songs fit each part of a workout? Pick warm-up, lifting, 
 |---|---|
 | `index.html` | The words and structure of the page |
 | `style.css` | The colors, fonts and layout |
-| `app.js` | Draws the plates and bars, and makes the buttons work |
+| `app.js` | Shows the covers, draws the bars, and makes the buttons work |
 | `results.js` | The results the page shows |
+| `covers` | The album covers |
 
 The song details behind the scores came from Spotify, so they aren't included here.
 
-This is a practice project. It isn't connected to or endorsed by Drake, his labels or Spotify. The weight plates are original artwork. The fonts are Anton and Barlow, and their licenses are in the `fonts` folder.
+This is a practice project. It isn't connected to or endorsed by Drake, his labels or Spotify. Album covers belong to their owners. The fonts are Anton and Barlow, and their licenses are in the `fonts` folder.
