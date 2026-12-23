@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drake at the gym</title>
+<meta name="description" content="Which Drake albums and songs fit each part of a workout? Pick warm-up, lifting, cardio or cool-down.">
+<meta property="og:title" content="Drake at the gym">
+<meta property="og:description" content="Which Drake albums and songs fit each part of a workout?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gamurrrrr.github.io/drake-at-the-gym/">
+<meta property="og:image" content="https://gamurrrrr.github.io/drake-at-the-gym/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<h1>Drake at the gym</h1>
+<div class="tabs" role="group" aria-label="Part of the workout">
+<button type="button" data-zone="Warm-up" aria-pressed="false">Warm-up</button>
+<button type="button" data-zone="Lifting" aria-pressed="true">Lifting</button>
+<button type="button" data-zone="Cardio" aria-pressed="false">Cardio</button>
+<button type="button" data-zone="Cool-down" aria-pressed="false">Cool-down</button>
+</div>
+<div class="winner" aria-live="polite">
+<div class="big-plate" id="plate"></div>
+<div id="winner"></div>
+</div>
+</div>
+</header>
+<main class="wrap">
+<section>
+<h2>Every album, ranked</h2>
+<p class="note">Each album is a weight plate. Its bar shows the average score of its songs, out of 100, for the workout part you picked above.</p>
+<div id="albums"></div>
+</section>
+<section>
+<h2>Your top 10</h2>
+<p class="note" id="top-note"></p>
+<ol class="songs two" id="top"></ol>
+</section>
+<section>
+<h2>Press play for <span id="minutes"></span> minutes</h2>
+<p class="note">A full workout, using the highest scoring songs for each part. Play them in order.</p>
+<div class="tape" id="tape"></div>
+</section>
+<section>
+<h2>Do the big hits work out?</h2>
+<p class="note"><span id="hit-count"></span> of his 10 most played songs score 75 or more for some part of a workout. The faded ones don't suit any part well. The hits are from April 2023, so newer albums aren't in this section.</p>
+<div class="hits" id="hits"></div>
+</section>
+<section class="how">
+<h2>How it works</h2>
+<div class="columns">
+<div>
+<h3>The scores</h3>
+<p><span id="song-count"></span> songs each got a score out of 100 for every part of a workout.</p>
+<ul>
+<li><b>Warm-up:</b> a medium speed, medium energy, and easy to dance to.</li>
+<li><b>Lifting:</b> high energy, loud, and fast.</li>
+<li><b>Cardio:</b> a steady 125 to 140 beats per minute, high energy, and easy to dance to.</li>
+<li><b>Cool-down:</b> low energy, slow, and acoustic.</li>
+</ul>
+<p>Songs also count at half or double their speed, because you can move on every second beat or twice per beat.</p>
+</div>
+<div>
+<h3>How far to trust them</h3>
+<p>The speeds for lifting, cardio and cool-down come from a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3339577">2012 review of exercise and music studies</a>. How much each thing counts is a judgment call.</p>
+<p>So the scoring was changed at random 1,000 times to see if the winners held up. Lifting and cool-down never changed. The cardio winner stayed the same 91% of the time, and the warm-up winner 80%.</p>
+<p>The scores describe how songs sound. They don't prove that a song improves a workout. Habibti, Maid of Honour and two songs from $ome $exy $ongs 4 U are missing.</p>
+</div>
+<div>
+<h3>The tools</h3>
+<p>Python cleaned the song list and tested the results. SQL scored the songs and answered the questions.</p>
+<p>The song details came from Spotify, through public projects by <a href="https://github.com/soriabjo">soriabjo</a>, <a href="https://github.com/Dylan-Plut">Dylan-Plut</a>, <a href="https://github.com/mugarrajohnson">mugarrajohnson</a> and <a href="https://github.com/emhamling">emhamling</a>. This site shows results only, not the song details.</p>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><p>Made by Gamu to practice data skills. Not connected to or endorsed by Drake, his labels or Spotify. The weight plates are original artwork.</p></div></footer>
+<script src="results.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
