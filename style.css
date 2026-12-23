@@ -10,6 +10,11 @@ p{margin:0}
 a{color:inherit;text-underline-offset:3px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
 
+/* The bar with the way back to the portfolio. It stays on screen while you scroll. */
+.back-bar{position:sticky;top:0;z-index:10;background:var(--dark);padding:8px 0}
+.back{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:4px;background:var(--text);color:var(--dark);font-weight:600;text-decoration:none}
+.back:hover{background:#fff}
+
 /* The top of the page. --zone changes with the chosen workout part. */
 .hero{background:var(--zone);color:var(--dark);padding:clamp(20px,3.5vw,40px) 0 clamp(32px,4vw,52px);transition:background-color .35s}
 h1{font-size:clamp(38px,12.5vw,154px);line-height:1;white-space:nowrap}
